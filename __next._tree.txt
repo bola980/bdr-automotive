@@ -1,5 +1,5 @@
-:HL["/bdr-automotive/_next/static/chunks/43sbjdazfaqom.css","style"]
+:HL["/bdr-automotive/_next/static/chunks/0-4vvfalgh--b.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap","style"]
 :HL["/bdr-automotive/images/hero.webp","image",{"fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"8e_cPwXZXB7jrmq0AceDf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"nDc5vAnSze6GeVGig80jV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
