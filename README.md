@@ -22,7 +22,23 @@ the headline overlays its lower area.
 ## Deploy
 
 GitHub Pages (permanent): https://bola980.github.io/bdr-automotive/
-Deploys automatically on push to `main` via `.github/workflows/deploy.yml`.
+The live site is served from the `gh-pages` branch (the static export in
+`out/`). It does **not** auto-deploy on push to `main` yet — the deploy
+workflow (`.github/workflows/deploy.yml`) could not be pushed because the
+GitHub token here lacks the `workflow` scope. To redeploy after a change:
+
+```bash
+npm run build
+git worktree add /tmp/bdr-gh-pages gh-pages   # first time only
+cd /tmp/bdr-gh-pages && git pull
+rm -rf ./* && cp -r ~/workspace/your_files/bdr-automotive/out/* .
+git add -A && git commit -m "Deploy" && git push origin gh-pages
+```
+
+(Keep the `.nojekyll` file in the branch root — without it, GitHub Pages
+ignores the `_next/` assets.) To get auto-deploy, add
+`.github/workflows/deploy.yml` via the GitHub web UI (or a token with the
+`workflow` scope) and set Pages source to GitHub Actions.
 
 ## Develop
 
