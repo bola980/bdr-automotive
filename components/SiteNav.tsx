@@ -62,7 +62,13 @@ export default function SiteNav() {
             </b>
             <span>Independent Auto Repair · Holliston</span>
           </a>
-          <span className="demo-badge">Custom Preview</span>
+          <span className="demo-badge">
+            Custom Preview
+            <span className="demo-badge-more">
+              {" "}
+              built for BDR Automotive
+            </span>
+          </span>
           <nav className="desktop-nav" aria-label="Sections">
             {LINKS.map((l) => (
               <a key={l.href} href={l.href} onClick={go(l.href)}>

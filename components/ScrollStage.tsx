@@ -23,12 +23,16 @@ export type Shot = {
 };
 
 const SHOTS: Shot[] = [
-  { src: "/images/hero.webp", alt: "Silver SUV on a lift in the BDR shop", scale: 1.0, origin: "50% 42%" },
-  { src: "/images/inspect.webp", alt: "Technician inspecting a brake disc with a flashlight", scale: 1.0, origin: "50% 50%" },
-  { src: "/images/inspect.webp", alt: "Close on the brake disc being inspected", scale: 1.18, origin: "30% 62%" },
-  { src: "/images/hero.webp", alt: "The car waiting in the bay", scale: 1.14, origin: "50% 45%" },
-  { src: "/images/work.webp", alt: "New brake rotor being fitted", scale: 1.0, origin: "50% 50%" },
-  { src: "/images/road.webp", alt: "The SUV back on the road at dusk", scale: 1.0, origin: "50% 55%" },
+  // basePath is /bdr-automotive and next/image with unoptimized:true
+  // renders src verbatim (no basePath prepended), so the paths must
+  // carry the basePath themselves — root-absolute /images/*.webp 404s
+  // on GitHub Pages (the images live under /bdr-automotive/images/).
+  { src: "/bdr-automotive/images/hero.webp", alt: "Silver SUV on a lift in the BDR shop", scale: 1.0, origin: "50% 42%" },
+  { src: "/bdr-automotive/images/inspect.webp", alt: "Technician inspecting a brake disc with a flashlight", scale: 1.0, origin: "50% 50%" },
+  { src: "/bdr-automotive/images/inspect.webp", alt: "Close on the brake disc being inspected", scale: 1.18, origin: "30% 62%" },
+  { src: "/bdr-automotive/images/hero.webp", alt: "The car waiting in the bay", scale: 1.14, origin: "50% 45%" },
+  { src: "/bdr-automotive/images/work.webp", alt: "New brake rotor being fitted", scale: 1.0, origin: "50% 50%" },
+  { src: "/bdr-automotive/images/road.webp", alt: "The SUV back on the road at dusk", scale: 1.0, origin: "50% 55%" },
 ];
 
 const STEP_LABELS: [number, string, string][] = [
@@ -97,6 +101,11 @@ export default function ScrollStage({
       // with landing frames here, so each moment gets the same scroll.
       // The 0.2 tail after the last label is the reveal hold (photo 6
       // and headline 6 stay fully visible so the CTA can be read).
+      // The step thresholds are in timeline TIME units (label positions
+      // 0–1.0s; each threshold is its headline's fade-in midpoint,
+      // label − 0.01). tl.progress() is time / total duration (1.2s
+      // with the reveal hold), so feeding progress() made the counter
+      // lag a full beat behind the headline. Drive it from tl.time().
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
@@ -108,7 +117,7 @@ export default function ScrollStage({
           scrub: 0.5,
           invalidateOnRefresh: true,
         },
-        onUpdate: () => updateStep(tl.progress()),
+        onUpdate: () => updateStep(tl.time()),
       });
 
       const LABELS = ["bring", "look", "explain", "go", "fixed", "road"];

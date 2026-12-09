@@ -736,7 +736,12 @@ img {
     display: none;
   }
 
-  .demo-badge {
+  /* The demo badge stays visible on mobile (it was hidden, so on a
+     phone the page read as a real BDR site with no demo marking).
+     Only the long tail is hidden so the pill fits the header; the
+     full phrase is in the DOM and shows on desktop, and in full in
+     the footer. */
+  .demo-badge-more {
     display: none;
   }
 
@@ -761,6 +766,16 @@ img {
   .seq-copy {
     position: static;
     max-width: none;
+  }
+
+  /* The stage overlay carries a spec list per moment — on mobile
+     that makes the text block so tall it reads as a separate zone
+     below the photo instead of an overlay on it. Hide it in the
+     stage (the same facts live in the stats/visit sections below)
+     so the photo fills the frame and the headline clearly overlays
+     its lower area. */
+  .seq-overlay .spec-list {
+    display: none;
   }
 
   .seq-head {
